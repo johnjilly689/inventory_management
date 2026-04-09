@@ -1,0 +1,71 @@
+// In Spring Boot, these business rules ( router in node.js) live in a dedicated Service class. The Controller never touches the rules — it just calls the Service.
+
+//lesson 6
+
+package inventory.service;
+
+import inventory.exception.ResourceNotFoundException;
+import inventory.model.Product;
+import inventory.repository.ProductRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service   // tells Spring Boot: "This is a service layer component." Like labelling a file productService.js so everyone knows its job.
+public class ProductService {
+// We need to use the ProductRepository to perform database operations, so we inject it into the service using constructor injection.
+    private final ProductRepository productRepository;
+
+    public ProductService(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
+
+    // GET ALL PRODUCTS
+    public List<Product> getAllProducts() {
+        return productRepository.findAll();
+    }
+
+    // GET PRODUCT BY ID
+    public Optional<Product> getProductById(Long id) {
+        return productRepository.findById(id);
+    }
+
+    // CREATE PRODUCT
+    public Product createProduct(Product product) {
+        if (product.getPrice() < 0.01) {
+            throw new IllegalArgumentException("Price cannot be less than 0.01");
+        }
+        if (product.getStockquantity() < 0) {
+            throw new IllegalArgumentException("Stock quantity cannot be negative");
+        }
+        return productRepository.save(product);
+    }
+
+    // UPDATE PRODUCT
+    public Product updateProduct(Long id, Product updatedProduct) {
+        Product existing = productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
+
+        if (updatedProduct.getPrice() < 0.01) {
+            throw new IllegalArgumentException("Price cannot be less than 0.01");
+        }
+        if (updatedProduct.getStockquantity() < 0) {
+            throw new IllegalArgumentException("Stock quantity cannot be negative");
+        }
+
+        existing.setName(updatedProduct.getName());
+        existing.setCategory(updatedProduct.getCategory());
+        existing.setPrice(updatedProduct.getPrice());
+        existing.setStockquantity(updatedProduct.getStockquantity());
+
+        return productRepository.save(existing);
+    }
+
+    // DELETE PRODUCT
+    public void deleteProduct(Long id) {
+        productRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
+        productRepository.deleteById(id);
+    }
+}

@@ -1,0 +1,52 @@
+package inventory.repository;
+import inventory.model.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.List;
+import java.util.Optional;
+// ***********************
+// @Repository
+
+// Tells Spring Boot: "This is a database layer component."
+// Like labelling a file productDB.js so everyone knows its job.
+
+
+// public interface ProductRepository
+
+// We are creating an interface named ProductRepository.
+// Not a class — an interface. Just a contract.
+
+
+// extends JpaRepository<Product, Long>
+
+// extends = inheritance. We are saying:
+// "Inherit everything from JpaRepository."
+
+
+// JpaRepository is Spring Boot's built-in interface that already has all SQL queries written inside it.
+
+
+// <Product, Long> = we are telling it:
+
+// Product → which table to query
+// Long → the data type of the Primary Key (our id is Long)
+
+// By just writing that one line extends JpaRepository<Product, Long>, Spring Boot gives you all of these automatically:
+// Method Spring Boot gives youSQL it runsfindAll()SELECT * FROM productfindById(id)SELECT * FROM product WHERE id = ?save(product)INSERT INTO product (...)deleteById(id)DELETE FROM product WHERE id = ?existsById(id)SELECT COUNT(*) WHERE id = ?
+
+// java syntax for query: productRepository.findAll() 
+// ***************************
+//In Spring Boot — you write zero SQL. You just create an interface and Spring Boot writes all the queries for you automatically.
+
+//In Java, an interface just says "these methods will exist" — without writing HOW they work:
+// public interface ProductRepository {
+//     // Spring Boot will automatically create the implementation of this interface at runtime, and it will automatically generate the SQL queries for these methods based on the method names and parameters.
+//     // For example, the method findByName will generate a SQL query like "SELECT * FROM product WHERE name = ?"
+    
+// }
+// Interface — just a promise that these methods exist
+@Repository
+public interface ProductRepository extends JpaRepository<Product, Long> {
+    List<Product> findAll();       // someone else implements this
+    Optional<Product> findById(Long id);  // someone else implements this
+}

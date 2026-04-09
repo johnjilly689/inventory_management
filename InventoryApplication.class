@@ -1,0 +1,44 @@
+package inventory.model;
+import jakarta.persistence.*;
+// this product class is the model of the product table in the database, it is used to map the product table in the database to a Java object, it is also used to perform CRUD operations on the product table in the database
+@Entity  //this tells it is DB table
+public class Product {
+    @Id //@Id = this is the Primary Key (like id SERIAL PRIMARY KEY in PostgreSQL)
+    @GeneratedValue(strategy = GenerationType.IDENTITY) //auto increment
+    private Long id;   //id is the primary key, it is auto incremented by the database
+    private String name;
+    private String category;
+    private double price;
+    private int stockquantity;
+
+    // GETTER — reads the value syntanx: get + field name with first letter capitalized
+    // Like: SELECT name FROM product
+    public String getName() {
+        return name;
+    }
+    
+    // SETTER — writes the value, syntax: set + field name with first letter capitalized
+    // Like: UPDATE product SET name = 'Mouse'
+    public void setName(String name) {
+        this.name = name;
+    }
+    public String getCategory() {
+        return category;
+    }
+    public void setCategory(String category) {
+        this.category = category;
+    }
+    public double getPrice() {
+        return price;
+    }
+    public void setPrice(double price) {
+        this.price = price;
+    }
+    public int getStockquantity() {
+        return stockquantity;
+    }
+    public void setStockquantity(int stockquantity) {
+        this.stockquantity = stockquantity;
+    }
+
+}
